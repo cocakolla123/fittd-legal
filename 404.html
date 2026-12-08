@@ -76,7 +76,7 @@ main{overflow-x:clip}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,255,255,0.28);animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.28)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
 h1{font:900 clamp(60px,7.7vw,112px)/.9 var(--display);letter-spacing:-.045em;word-spacing:.04em;margin:0;text-wrap:balance}
-h1 .out{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.92);background:repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 1px,transparent 1px 5px);-webkit-background-clip:text;background-clip:text;letter-spacing:-.075em;word-spacing:.12em;padding-right:.08em}
+h1 .out{position:relative;display:inline-block;letter-spacing:-.075em;word-spacing:.12em;padding-right:.08em}h1 .out .edge{color:#fff;filter:url(#union-outline)}
 .lede{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:36ch;margin:30px 0 34px}
 .lede b{color:var(--ink);font-weight:600}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
@@ -235,7 +235,7 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
 @media (prefers-reduced-motion:reduce){.vhs video{display:none}.vhs{background:#050505 url(/img/hero-bg.jpg) 80% 40%/auto 100% no-repeat}}
 </style>
 </head>
-<body>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="union-outline" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
 <div class="bgfx" aria-hidden="true"><div class="grid-bg"></div><div class="glow"></div></div>
 <div class="wrap">
   <div class="vhs" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" tabindex="-1" disablepictureinpicture poster="/img/hero-bg.jpg"><source src="/vid/hero-bg.mp4" type="video/mp4"></video></div>
@@ -248,7 +248,7 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
     <div class="hero">
       <div>
         <p class="kicker" id="kicker">Out now on the App Store</p>
-        <h1 id="headline">post your fit<span class="dot">.</span><br><span class="out">win the</span><br>crown<span class="dot">.</span></h1>
+        <h1 id="headline">post your fit<span class="dot">.</span><br><span class="out"><span class="edge">win the</span></span><br>crown<span class="dot">.</span></h1>
         <p class="lede" id="lede"><b>shot live</b>. <b>crown every night</b>.</p>
         <div class="ctas">
           <a class="store" href="https://apps.apple.com/app/id6826680986" id="get"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
