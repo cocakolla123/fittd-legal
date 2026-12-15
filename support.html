@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>fittd — Support</title>
-<meta name="description" content="Help with fittd: signing in, posting, reporting and your account. Email help@fittd.net.">
+<meta name="description" content="Help with fittd: signing in, posting, battles, reporting and your account. Email info@fittd.net.">
 <meta name="theme-color" content="#050505">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
           <h2>get in touch.</h2>
           <p>We reply within 5 business days, and to safety reports within 24 hours.</p>
         </div>
-        <p class="alt">or email <a href="mailto:help@fittd.net">help@fittd.net</a></p>
+        <p class="alt">or email <a href="mailto:info@fittd.net">info@fittd.net</a></p>
       </div>
       <div id="form-body">
         <fieldset>
@@ -190,7 +190,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
           <span class="n">01</span>
           <h3>Signing in</h3>
           <ul>
-            <li>fittd signs you in with a one-time code sent to your email. Check spam or promotions if it doesn't arrive, and ask for a new one after 60 seconds.</li>
+            <li>Sign in with your phone number, email, Apple or Google. A number or email gets a one-time code by text or email. No email? Check spam or promotions, and ask for a new code after 30 seconds.</li>
             <li>Signed up with Apple or Google? Use the same button again to get back into the same account.</li>
           </ul>
         </div>
@@ -204,6 +204,14 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
         </div>
         <div class="topic">
           <span class="n">03</span>
+          <h3>Battles</h3>
+          <ul>
+            <li>Challenge a friend, get a random match, or send a battle in Messages. You each put in a fit.</li>
+            <li>Either of you can share the result: anyone with the link sees both fits and usernames. To stop, open the battle and tap Stop sharing. Battles with anyone under 18 stay in fittd.</li>
+          </ul>
+        </div>
+        <div class="topic">
+          <span class="n">04</span>
           <h3>Reporting and blocking</h3>
           <ul>
             <li>Tap <span class="dots" aria-label="the more button">•••</span> on any fit, comment or profile to report or block. A report hides it from you right away, and we review every report.</li>
@@ -211,11 +219,11 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
           </ul>
         </div>
         <div class="topic">
-          <span class="n">04</span>
+          <span class="n">05</span>
           <h3>Your account and data</h3>
           <ul>
-            <li>Delete your account any time in Settings → Delete account. Your profile, fits, journal, comments and votes are deleted.</li>
-            <li>To download your data or ask a privacy question, email <a href="mailto:help@fittd.net">help@fittd.net</a>. See the <a href="/privacy.html">Privacy Policy</a>.</li>
+            <li>Delete your account any time in Settings → Account → Delete account. Your profile, fits, journal, wardrobe, battles, comments and votes are deleted.</li>
+            <li>To download your data or ask a privacy question, email <a href="mailto:info@fittd.net">info@fittd.net</a>. See the <a href="/privacy.html">Privacy Policy</a>.</li>
           </ul>
         </div>
       </div>
@@ -268,7 +276,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
       document.querySelector(".done h2").focus();
     }).catch(function (err) {
       send.disabled = false; send.textContent = "Send message";
-      say(err.message === "Failed to fetch" ? "Couldn't reach us. Check your connection, or email help@fittd.net." : err.message, true);
+      say(err.message === "Failed to fetch" ? "Couldn't reach us. Check your connection, or email info@fittd.net." : err.message, true);
     });
   });
 })();
