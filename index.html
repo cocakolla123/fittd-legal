@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'sha256-AANMpm+pvRxqKuBHAVyFvEtuz6ObS8UahvOHWXc+5g4='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>fittd: fit of the day</title>
-<meta name="description" content="One fit a day, shot live. Vote for your favs. The best fit takes the crown every night. Free on the App Store.">
+<meta name="description" content="Post one fit a day, battle your friends and win the crown. Free on the App Store.">
 <meta property="og:title" content="fittd: fit of the day">
 <meta property="og:description" content="One fit a day, shot live. Vote for your favs. The best fit takes the crown every night.">
 <meta property="og:image" content="https://fittd.net/img/fit-rick.jpg">
@@ -232,6 +232,90 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
   .vhs video{width:50%}
 }
 @media (prefers-reduced-motion:reduce){.vhs video{display:none}.vhs{background:#050505 url(/img/hero-bg.jpg) 80% 40%/auto 100% no-repeat}}
+
+/* features, drawn from the app's own screens (Dec 22 2026) */
+.feature{min-width:0}.feature>div{min-width:0}
+.feature h2,.stick h2,.more h2{font:900 clamp(46px,5.9vw,92px)/.92 var(--display);letter-spacing:-.045em;margin:0 0 22px}
+.feature p.bo{margin:0;max-width:24em;text-wrap:balance}
+.feature:nth-of-type(even) .vis{order:-1}
+.vis{position:relative;display:flex;justify-content:center;align-items:center}
+.bat{display:block;width:min(500px,100%);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+/* one fit a day: the camera closes in, shoots, "posted." */
+.cam{position:relative;width:min(440px,100%);aspect-ratio:4/5}
+.cam .ph{position:absolute;inset:0;border-radius:28px;overflow:hidden;animation:shrink 7s infinite both;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.cam img{width:100%;height:100%;object-fit:cover}
+.co{position:absolute;width:13%;aspect-ratio:1;border:0 solid #fff;animation:corner 7s infinite both}
+.co.a{left:9%;top:7%;border-width:3px 0 0 3px;--x:-16px;--y:-16px}.co.b{right:9%;top:7%;border-width:3px 3px 0 0;--x:16px;--y:-16px}
+.co.c{left:9%;bottom:7%;border-width:0 0 3px 3px;--x:-16px;--y:16px}.co.d{right:9%;bottom:7%;border-width:0 3px 3px 0;--x:16px;--y:16px}
+.shut{position:absolute;left:50%;bottom:7%;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:#fff;border:4px solid rgba(0,0,0,.55);box-shadow:0 0 0 4px #fff;animation:press 7s infinite both}
+.fl{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 7s infinite both}
+.posted{position:absolute;left:0;right:0;bottom:0;text-align:center;font:900 clamp(44px,5vw,64px)/1 var(--display);letter-spacing:-.045em;opacity:0;animation:posted 7s infinite both}
+@keyframes corner{0%{opacity:0;transform:translate(var(--x),var(--y))}8%,24%{opacity:1;transform:none}29%,100%{opacity:0;transform:none}}
+@keyframes press{0%,20%{opacity:1;transform:none}22%{transform:scale(.86)}25%{opacity:1;transform:none}29%,97%{opacity:0;transform:none}100%{opacity:1}}
+@keyframes flash{0%,21.900%{opacity:0}22.500%{opacity:.9}31%,100%{opacity:0}}
+@keyframes shrink{0%,29%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}38%,94%{transform:translateY(-8%) scale(.8)}100%{transform:none}}
+@keyframes posted{0%,35%{opacity:0;transform:translateY(16px)}41%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+/* fit check: the clock and the push */
+.chk{width:min(480px,100%);text-align:center}
+.clock{height:1em;overflow:hidden;font:900 clamp(120px,17vw,230px)/1 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.clock>div{animation:tick 8s steps(8) infinite}.clock i{display:block;font-style:normal;height:1em}
+@keyframes tick{to{transform:translateY(-100%)}}
+.push{display:flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;padding:15px 18px;border-radius:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);animation:drop 8s infinite both}
+.push .ico{flex:none;width:46px;height:46px;border-radius:11px;background:#fff;color:#050505;display:grid;place-items:center}.push .ico svg{width:34px;height:auto}
+.push b{display:block;font:800 18px/1.2 var(--display);letter-spacing:-.02em}.push span{display:block;font-size:15px;line-height:1.3;color:#d4d4d8}
+@keyframes drop{0%{opacity:0;transform:translateY(-18px) scale(.96)}6%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+/* crowns */
+.cards{position:relative;width:min(520px,100%);aspect-ratio:1/.98}
+.cards figure{position:absolute;margin:0;width:57%;aspect-ratio:4/5;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+.cards .k1{left:0;top:3%;transform:rotate(-5deg)}.cards .k2{right:0;bottom:3%;transform:rotate(4deg)}
+.cards img{width:100%;height:100%;object-fit:cover}.cards figure::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.cap{position:absolute;left:12px;top:12px;z-index:1;display:flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:#f5f5f5;color:#050505;font:700 clamp(14px,1.300vw,17px)/1 var(--display);letter-spacing:-.02em}
+.cap .crown{width:20px;height:auto;stroke-width:7}
+.cards b{position:absolute;left:18px;bottom:16px;z-index:1;font:800 clamp(20px,2vw,27px)/1 var(--display);letter-spacing:-.03em}
+.gold{background:linear-gradient(100deg,#b98a2e,#ffe9a3 55%,#d9a93f);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* weekly theme */
+.theme{width:min(560px,100%)}
+.roll{height:1.120em;overflow:hidden;font:900 clamp(44px,6.200vw,88px)/1.120 var(--display);letter-spacing:-.05em;white-space:nowrap;text-align:center}
+.roll>div{animation:roll 10s infinite both}.roll i{display:block;font-style:normal;height:1.120em}
+@keyframes roll{0%,20%{transform:none}25%,45%{transform:translateY(-20%)}50%,70%{transform:translateY(-40%)}75%,95%{transform:translateY(-60%)}100%{transform:translateY(-80%)}}
+.days{display:flex;gap:10px;margin:26px auto 0;max-width:380px}
+.days s{flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.days s::after{content:"";position:absolute;inset:0;border-radius:9px;background:#fff;transform:translateX(-101%);animation:day 2.500s infinite both}
+.days s:nth-child(2)::after{animation-delay:.18s}.days s:nth-child(3)::after{animation-delay:.36s}.days s:nth-child(4)::after{animation-delay:.54s}.days s:nth-child(5)::after{animation-delay:.72s}.days s:nth-child(6)::after{animation-delay:.9s}.days s:nth-child(7)::after{animation-delay:1.080s}
+@keyframes day{0%{transform:translateX(-101%)}10%,50%{transform:none;opacity:1}57%,100%{transform:none;opacity:0}}
+/* wardrobe: the pieces lift off the fit */
+.ward{position:relative;width:min(560px,100%);aspect-ratio:1/.86}
+.ward .src{position:absolute;left:0;top:0;height:100%;aspect-ratio:3/4.300;border-radius:26px;overflow:hidden}
+.ward .src img{width:100%;height:100%;object-fit:cover}
+.scan-l{position:absolute;left:0;right:0;top:0;height:26%;background:linear-gradient(transparent,rgba(255,255,255,.75),transparent);animation:scanl 7s infinite both}
+@keyframes scanl{0%,4%{transform:translateY(-100%)}20%,100%{transform:translateY(400%)}}
+.slot{position:absolute;right:0;width:36%;height:48.500%;border-radius:24px;background:#161618}
+.slot.s1{top:0}.slot.s2{bottom:0}
+.slot img{position:absolute;left:8%;top:8%;width:84%;height:84%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:lift 7s infinite both}
+.slot.s2 img{animation-delay:.7s;--fx:-125%;--fy:-18%}
+@keyframes lift{0%,20%{opacity:0;transform:translate(var(--fx,-130%),var(--fy,38%)) scale(.85)}25%{opacity:1;transform:translate(var(--fx,-130%),var(--fy,38%)) scale(1)}36%{transform:translate(0,0) scale(.94);animation-timing-function:ease-out}40%,90%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
+/* stickers */
+.stick{padding:100px 0 84px;overflow:hidden}
+.stick .wrap{text-align:center}.stick h2{margin-bottom:46px}
+.strips{display:grid;gap:26px}
+.strip{display:flex;width:max-content;animation:scroll 46s linear infinite}.strip.rev{animation-direction:reverse}
+.strip img{flex:none;height:clamp(84px,10vw,138px);width:auto;max-width:none;margin:0 clamp(12px,1.800vw,26px)}
+/* more */
+.more{padding:90px 0 96px;border-top:1px solid var(--line)}
+.more ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:64px}
+.more li{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.more li svg{flex:none;width:30px;height:30px}
+.more li b{font:800 clamp(22px,2.300vw,34px)/1.050 var(--display);letter-spacing:-.035em}
+@media (max-width:980px){.feature:nth-of-type(even) .vis{order:0}.more ul{column-gap:36px}}
+@media (max-width:600px){
+  .feature h2,.stick h2,.more h2{font-size:clamp(44px,13vw,60px);line-height:.94;margin-bottom:14px}
+  .bat{width:100%}.stick{padding:64px 0 52px}.stick h2{margin-bottom:30px}.strips{gap:18px}
+  .more{padding:56px 0 48px}.more ul{grid-template-columns:1fr;margin-top:18px}.more li{padding:17px 0;gap:16px}.more li svg{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cam *,.clock>div,.push,.roll>div,.days s::after,.scan-l,.slot img,.strip{animation:none!important}
+  .cam .shut,.cam .co,.posted{opacity:1}.posted,.cam .fl{display:none}.days s::after{transform:none}.scan-l{display:none}
+}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="union-outline" x="-5%" y="-10%" width="110%" height="120%"><feMorphology in="SourceAlpha" operator="erode" radius="1.4" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
@@ -260,43 +344,77 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
   </main>
 </div>
 
-<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="row"><span>shot live</span><span><i>✦</i></span><span>vote for your favs</span><span><i>✦</i></span><span>crown every night</span><span><i>✦</i></span><span>fit battles</span><span><i>✦</i></span><span>no camera roll</span><span><i>✦</i></span><span>one fit a day</span><span><i>✦</i></span><span>everyone votes</span><span><i>✦</i></span><span>shot live</span><span><i>✦</i></span><span>vote for your favs</span><span><i>✦</i></span><span>crown every night</span><span><i>✦</i></span><span>fit battles</span><span><i>✦</i></span><span>no camera roll</span><span><i>✦</i></span><span>one fit a day</span><span><i>✦</i></span><span>everyone votes</span><span><i>✦</i></span></div></div></div>
+<div class="ticker-wrap" aria-hidden="true"><div class="ticker"><div class="row"><span>battle your friends</span><span><i>✦</i></span><span>one fit a day</span><span><i>✦</i></span><span>shot live</span><span><i>✦</i></span><span>fit check</span><span><i>✦</i></span><span>vote for your favs</span><span><i>✦</i></span><span>crown every night</span><span><i>✦</i></span><span>new theme every week</span><span><i>✦</i></span><span>battle your friends</span><span><i>✦</i></span><span>one fit a day</span><span><i>✦</i></span><span>shot live</span><span><i>✦</i></span><span>fit check</span><span><i>✦</i></span><span>vote for your favs</span><span><i>✦</i></span><span>crown every night</span><span><i>✦</i></span><span>new theme every week</span><span><i>✦</i></span></div></div></div>
 
 <div class="wrap">
-  <section class="feature">
+  <section class="feature f-battle">
     <div>
-      <p class="num">01 / SHOT LIVE</p>
-      <h2>head to toe<span class="dot">.</span><br>no camera roll<span class="dot">.</span></h2>
-      <p class="bo"><b>5 minutes to shoot.</b></p>
+      <h2>battle your<br>friends<span class="dot">.</span></h2>
+      <p class="bo"><b>They don't even need the app.</b></p>
     </div>
-    <div class="shot"><img src="/img/site-shot-live.webp" alt="The fittd camera, shooting a fit head to toe" width="900" height="1580" loading="lazy"></div>
+    <div class="vis" aria-hidden="true"><video class="bat" autoplay muted loop playsinline preload="metadata" tabindex="-1" disablepictureinpicture poster="/img/battle.jpg" width="720" height="1122"><source src="/vid/battle.mp4" type="video/mp4"></video></div>
   </section>
 
-  <section class="feature">
+  <section class="feature f-cam">
     <div>
-      <p class="num">02 / VOTE</p>
-      <h2>vote for<br>your favs<span class="dot">.</span></h2>
-      <p class="bo"><b>Friends and Global.</b></p>
+      <h2>one fit<br>a day<span class="dot">.</span></h2>
+      <p class="bo"><b>Shot live. No camera roll.</b></p>
     </div>
-    <div class="shot"><img src="/img/site-vote.webp" alt="The fittd home feed with the weekly and sleeper crowns" width="900" height="1460" loading="lazy"></div>
+    <div class="vis" aria-hidden="true"><div class="cam"><div class="ph"><img src="/img/fit-roof.webp" alt="" width="720" height="900" loading="lazy"><span class="co a"></span><span class="co b"></span><span class="co c"></span><span class="co d"></span><span class="shut"></span><span class="fl"></span></div><b class="posted">posted.</b></div></div>
   </section>
 
-  <section class="feature">
+  <section class="feature f-check">
     <div>
-      <p class="num">03 / THE CROWN</p>
-      <h2>climb the<br>board<span class="dot">.</span></h2>
-      <p class="bo"><b>A new crown drops every night.</b></p>
+      <h2>fit check<span class="dot">.</span><br>2 minutes<span class="dot">.</span></h2>
+      <p class="bo"><b>One random moment, every day.</b></p>
     </div>
-    <div class="shot"><img src="/img/site-leaderboard.webp" alt="The fittd leaderboard with the top three fits" width="900" height="1540" loading="lazy"></div>
+    <div class="vis" aria-hidden="true"><div class="chk"><div class="clock"><div><i>2:00</i><i>1:59</i><i>1:58</i><i>1:57</i><i>1:56</i><i>1:55</i><i>1:54</i><i>1:53</i></div></div><div class="push"><span class="ico"><svg viewBox="0 0 448 212"><path fill="currentColor" fill-rule="evenodd" d="M166.81 211.67 C166.20 211.31 164.37 210.73 162.70 210.37 C161.02 210.01 159.13 209.34 156.28 208.09 C147.74 204.34 141.14 196.82 138.69 188.06 C138.30 186.69 137.82 184.94 137.60 184.19 C137.27 183.01 137.20 182.50 137.11 180.62 C137.05 179.42 136.88 177.68 136.73 176.75 C136.44 175.06 136.44 175.06 136.38 145.94 C136.30 113.33 136.40 116.37 135.45 115.80 C134.87 115.44 130.51 115.44 129.92 115.80 C128.97 116.38 129.07 111.27 129.00 162.75 C128.94 208.69 128.94 208.69 128.62 209.30 C127.98 210.56 130.47 210.44 105.19 210.44 C80.23 210.44 82.42 210.53 81.81 209.49 C81.56 209.07 81.56 208.78 81.50 163.00 C81.43 110.97 81.55 116.43 80.50 115.82 C79.91 115.47 65.73 115.41 65.07 115.75 C63.92 116.35 64.00 112.59 64.00 163.56 C64.00 214.13 64.08 209.54 63.21 210.18 C62.66 210.58 18.82 210.59 18.13 210.18 C17.08 209.57 17.20 215.04 17.12 162.94 C17.07 119.11 17.05 116.79 16.84 116.41 C16.36 115.53 16.69 115.57 9.19 115.50 C1.18 115.43 1.25 115.44 0.75 113.64 C0.52 112.80 0.58 83.16 0.82 82.47 C1.39 80.81 1.70 80.75 9.52 80.75 C17.64 80.75 16.99 81.06 17.14 77.13 C17.25 74.45 17.41 72.42 17.69 70.31 C17.79 69.56 17.93 68.22 18.00 67.34 C18.07 66.46 18.26 65.20 18.43 64.53 C18.59 63.86 18.82 62.83 18.93 62.24 C19.04 61.64 19.24 60.83 19.38 60.42 C19.52 60.02 19.77 59.15 19.94 58.50 C22.92 46.82 33.70 35.93 45.43 32.74 C46.18 32.53 46.83 32.34 46.88 32.31 C47.29 32.06 52.28 30.97 53.50 30.86 C54.29 30.79 55.75 30.60 56.75 30.43 C60.98 29.70 67.84 29.74 73.06 30.50 C73.96 30.64 75.62 30.80 76.75 30.87 C78.02 30.94 79.37 31.11 80.25 31.30 C81.04 31.47 82.31 31.67 83.06 31.75 C83.82 31.83 84.83 31.98 85.31 32.08 C87.25 32.49 87.70 32.36 89.71 30.78 C97.96 24.32 109.62 23.58 118.00 29.00 C120.74 30.78 121.14 31.41 121.75 34.99 C122.20 37.63 122.89 38.27 124.59 37.61 C124.91 37.49 127.10 36.90 129.69 36.26 C132.36 35.59 134.46 35.11 136.00 34.82 C136.93 34.65 137.88 34.44 138.12 34.37 C139.33 34.02 150.27 32.20 154.31 31.69 C155.69 31.51 157.12 31.31 157.50 31.25 C157.88 31.18 159.34 31.04 160.75 30.94 C162.16 30.83 163.96 30.66 164.76 30.57 C174.93 29.31 188.97 30.07 192.45 32.07 C197.30 34.86 189.89 39.95 175.00 44.07 C170.35 45.35 169.22 45.65 168.12 45.88 C167.47 46.02 166.15 46.32 165.19 46.56 C164.22 46.80 162.73 47.13 161.88 47.30 C156.16 48.43 155.06 48.68 154.25 48.99 C153.31 49.35 153.16 49.46 153.33 49.63 C153.71 50.01 154.60 50.04 168.25 50.12 C182.74 50.19 182.44 50.18 183.04 50.73 C183.86 51.47 183.81 50.46 183.88 65.75 C183.94 79.20 183.94 79.57 184.18 79.97 C184.65 80.74 184.96 80.78 189.52 80.70 C201.32 80.48 202.24 80.47 204.70 80.63 C207.13 80.78 207.22 80.77 207.78 80.53 C208.76 80.10 208.68 81.21 208.75 66.06 C208.82 50.90 208.76 51.85 209.66 51.31 C210.32 50.91 256.67 50.92 257.21 51.32 C257.81 51.77 257.77 52.41 257.07 53.34 C256.21 54.48 256.24 53.97 256.28 67.46 C256.31 79.52 256.31 79.61 256.57 79.96 C257.18 80.78 256.73 80.75 266.78 80.75 C276.45 80.75 276.83 80.77 277.52 81.35 C278.34 82.04 278.31 81.68 278.38 91.26 C278.46 102.64 278.31 102.40 282.04 97.57 C286.85 91.34 293.13 86.42 300.32 83.27 C302.23 82.43 306.93 80.89 308.36 80.63 C309.09 80.50 310.28 80.24 311.00 80.06 C313.37 79.48 324.66 79.38 327.12 79.93 C331.33 80.86 333.17 81.40 335.31 82.32 C337.39 83.20 342.19 86.01 343.48 87.10 C344.52 87.96 346.96 90.21 347.86 91.12 C348.92 92.18 352.28 96.79 353.15 98.35 C354.15 100.16 354.55 100.65 354.98 100.60 C355.73 100.51 355.68 102.66 355.75 69.56 C355.81 40.00 355.82 39.30 356.05 38.92 C356.57 38.06 354.80 38.12 379.40 38.15 C404.47 38.19 402.01 38.09 402.52 39.13 C402.88 39.87 402.92 208.73 402.56 209.43 C401.99 210.55 404.55 210.44 379.46 210.44 C357.31 210.44 357.31 210.44 356.86 210.15 C355.91 209.56 355.95 209.95 355.88 200.54 C355.82 192.51 355.80 192.14 355.57 191.89 C355.05 191.31 354.62 191.68 353.49 193.69 C348.81 202.00 341.20 207.82 330.94 210.94 C330.11 211.19 329.19 211.53 328.89 211.70 C328.20 212.08 311.19 212.18 310.69 211.80 C310.39 211.58 308.15 210.87 306.56 210.49 C304.56 210.02 300.58 208.51 298.38 207.40 C290.12 203.22 284.75 198.34 279.06 189.85 C277.64 187.74 277.12 187.30 276.92 188.08 C276.78 188.64 276.99 190.54 277.37 192.08 C277.56 192.90 277.76 193.87 277.81 194.25 C277.86 194.63 278.06 195.64 278.26 196.50 C278.45 197.36 278.68 198.48 278.76 199.00 C278.83 199.52 279.00 200.36 279.13 200.88 C279.26 201.39 279.50 202.57 279.67 203.50 C279.85 204.43 280.07 205.58 280.17 206.06 C280.61 208.09 279.93 208.77 276.75 209.51 C275.89 209.71 274.88 209.95 274.50 210.06 C274.12 210.16 273.17 210.36 272.38 210.50 C270.79 210.78 268.12 211.49 267.52 211.80 C266.86 212.14 239.85 212.10 239.42 211.76 C239.01 211.43 236.75 210.70 235.14 210.37 C231.60 209.64 226.53 207.36 223.27 205.01 C218.16 201.34 215.49 198.13 212.57 192.12 C211.24 189.39 209.78 183.91 209.62 181.02 C209.55 179.94 209.35 178.13 209.17 177.00 C208.83 174.94 208.83 174.94 208.76 145.79 C208.69 116.64 208.69 116.64 208.43 116.29 C208.00 115.71 207.57 115.57 206.38 115.63 C205.19 115.69 195.21 115.68 189.12 115.61 C184.60 115.56 184.55 115.57 184.11 116.57 C183.82 117.23 183.81 169.36 184.11 171.00 C184.86 175.23 189.75 177.24 196.12 175.94 C200.03 175.15 201.12 175.25 201.60 176.47 C201.83 177.02 202.47 179.73 202.62 180.75 C202.70 181.27 202.89 182.25 203.06 182.94 C203.22 183.62 203.42 184.61 203.50 185.12 C203.58 185.64 203.78 186.62 203.94 187.31 C204.10 188.00 204.33 189.12 204.44 189.81 C204.55 190.50 204.74 191.48 204.87 192.00 C205.00 192.52 205.20 193.50 205.31 194.19 C205.42 194.88 205.62 195.83 205.75 196.31 C205.88 196.79 206.08 197.78 206.19 198.50 C206.29 199.22 206.52 200.32 206.68 200.94 C206.85 201.56 207.05 202.54 207.12 203.12 C207.20 203.71 207.40 204.69 207.57 205.31 C208.20 207.64 207.79 208.57 205.90 209.11 C204.40 209.54 200.83 210.37 199.94 210.50 C198.82 210.67 195.40 211.59 195.04 211.82 C194.46 212.19 167.43 212.05 166.81 211.67 Z M268.90 175.86 C272.02 175.23 272.36 174.73 271.52 171.98 C271.32 171.34 271.09 170.44 271.01 169.98 C270.94 169.52 270.71 168.61 270.51 167.97 C270.26 167.17 270.10 166.28 270.01 165.23 C269.94 164.37 269.74 163.02 269.57 162.24 C269.20 160.48 269.15 160.07 269.00 156.88 C268.93 155.47 268.79 153.53 268.69 152.56 C268.24 148.36 268.24 143.49 268.69 139.31 C268.79 138.35 268.93 136.30 269.00 134.75 C269.14 131.75 269.26 130.66 269.64 129.05 C269.77 128.50 269.93 127.32 270.01 126.43 C270.14 124.71 270.24 124.14 270.56 123.25 C270.67 122.94 270.87 122.16 271.01 121.51 C271.14 120.86 271.40 119.87 271.57 119.32 C272.19 117.36 272.11 116.21 271.33 115.78 C270.66 115.41 257.66 115.45 257.17 115.82 C256.22 116.53 256.32 113.63 256.27 142.23 C256.23 168.27 256.26 169.76 256.71 171.49 C257.75 175.51 262.42 177.19 268.90 175.86 Z M339.93 175.50 C346.62 174.53 353.01 167.55 354.92 159.12 C355.08 158.40 355.36 157.25 355.53 156.56 C355.71 155.88 355.91 154.75 355.98 154.06 C356.06 153.38 356.23 151.97 356.37 150.94 C356.88 147.25 356.85 144.10 356.25 139.88 C356.12 138.95 355.95 137.61 355.87 136.91 C355.80 136.21 355.61 135.17 355.44 134.60 C355.28 134.03 355.05 133.09 354.93 132.51 C352.44 120.05 340.90 112.76 330.31 116.94 C325.05 119.01 320.22 125.31 318.94 131.75 C318.83 132.34 318.57 133.40 318.37 134.12 C317.31 137.95 316.70 146.80 317.23 150.62 C317.32 151.28 317.53 152.82 317.70 154.06 C317.87 155.30 318.17 156.90 318.37 157.62 C318.57 158.35 318.83 159.41 318.94 160.00 C320.49 167.77 326.71 174.56 333.12 175.48 C334.24 175.64 338.87 175.65 339.93 175.50 Z M85.56 80.64 C88.33 80.70 119.57 80.69 123.56 80.62 C125.35 80.59 128.64 80.61 130.88 80.67 C135.45 80.78 135.54 80.77 136.06 79.88 C136.32 79.43 136.55 54.42 136.31 52.76 C136.10 51.34 135.56 51.21 131.44 51.57 C128.16 51.86 127.83 52.06 127.05 54.18 C124.42 61.39 117.32 67.08 109.36 68.37 C108.34 68.53 101.96 68.53 100.81 68.37 C97.71 67.92 93.52 66.19 91.14 64.37 C88.69 62.50 88.35 62.53 87.69 64.70 C86.82 67.56 86.37 67.81 83.38 67.14 C78.67 66.08 71.04 66.21 68.63 67.39 C65.95 68.70 64.13 72.85 64.08 77.75 C64.05 81.00 63.28 80.78 74.50 80.68 C79.48 80.64 84.46 80.62 85.56 80.64 Z M122.62 29.59 C121.95 29.25 121.88 28.85 122.00 25.67 C122.05 24.07 122.13 22.72 122.17 22.66 C122.20 22.60 122.32 22.02 122.43 21.37 C122.80 19.18 123.26 17.32 123.71 16.20 C123.95 15.59 124.34 14.50 124.58 13.78 C125.66 10.44 129.58 6.51 132.96 5.37 C136.26 4.25 137.13 4.33 139.58 5.97 C143.48 8.58 145.71 8.21 148.07 4.55 C149.44 2.43 150.88 1.87 154.56 2.03 C158.71 2.22 163.87 5.65 167.09 10.38 C168.50 12.45 171.75 19.88 171.75 21.03 C171.75 21.94 170.29 22.49 166.69 22.94 C165.99 23.03 161.03 23.81 157.50 24.39 C156.23 24.60 154.46 24.87 153.56 25.00 C152.67 25.13 150.93 25.40 149.69 25.60 C148.45 25.81 146.68 26.10 145.75 26.24 C144.82 26.38 143.39 26.61 142.56 26.74 C141.74 26.88 139.63 27.21 137.88 27.49 C136.12 27.76 133.22 28.22 131.44 28.50 C129.65 28.79 127.19 29.18 125.96 29.38 C123.49 29.79 123.08 29.82 122.62 29.59 Z"/><circle cx="425" cy="188.5" r="22" fill="currentColor"/></svg></span><div><b>fit check.</b><span>2 minutes to show what you're wearing.</span></div></div></div></div>
   </section>
 
-  <section class="feature">
+  <section class="feature f-crown">
     <div>
-      <p class="num">04 / WARDROBE</p>
-      <h2>your closet<span class="dot">.</span><br>built for you<span class="dot">.</span></h2>
-      <p class="bo"><b>Every piece lands in your wardrobe.</b></p>
+      <h2>win the<br>crown<span class="dot">.</span></h2>
+      <p class="bo"><b>Everyone votes. A new one every night.</b></p>
     </div>
-    <div class="shot"><img src="/img/site-wardrobe.webp" alt="A fittd wardrobe with pieces pulled from posted fits" width="900" height="1460" loading="lazy"></div>
+    <div class="vis" aria-hidden="true"><div class="cards"><figure class="k1"><img src="/img/fit-street.webp" alt="" width="560" height="700" loading="lazy"><figcaption class="cap"><svg class="crown" viewBox="0 0 100 80" aria-hidden="true"><path d="M16 64L7 28Q30 60 50 17Q70 60 93 28L84 64ZM17 74L83 74" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Weekly</figcaption><b>@mia</b></figure><figure class="k2"><img src="/img/fit-roof-s.webp" alt="" width="560" height="700" loading="lazy"><figcaption class="cap"><svg class="crown" viewBox="0 0 100 80" aria-hidden="true"><path d="M16 64L7 28Q30 60 50 17Q70 60 93 28L84 64ZM17 74L83 74" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily</figcaption><b class="gold">@jordan</b></figure></div></div>
+  </section>
+
+  <section class="feature f-theme">
+    <div>
+      <h2>new theme<br>every week<span class="dot">.</span></h2>
+      <p class="bo"><b>Best fit takes the weekly crown.</b></p>
+    </div>
+    <div class="vis" aria-hidden="true"><div class="theme"><div class="roll"><div><i>all black.</i><i>layers.</i><i>denim on denim.</i><i>vintage sport.</i><i>all black.</i></div></div><div class="days"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div></div></div>
+  </section>
+
+  <section class="feature f-ward">
+    <div>
+      <h2>your wardrobe<br>builds itself<span class="dot">.</span></h2>
+      <p class="bo"><b>Post a fit. Keep every piece.</b></p>
+    </div>
+    <div class="vis" aria-hidden="true"><div class="ward"><div class="src"><img src="/img/fit-bomber.webp" alt="" width="640" height="800" loading="lazy"><span class="scan-l"></span></div><div class="slot s1"><img src="/img/piece-bomber.webp" alt="" loading="lazy"></div><div class="slot s2"><img src="/img/piece-jeans.webp" alt="" loading="lazy"></div></div></div>
+  </section>
+
+</div>
+
+<section class="stick"><div class="wrap"><h2>say it with<br>a sticker<span class="dot">.</span></h2></div><div class="strips" aria-hidden="true"><div class="strip "><img src="/img/st-goated.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-aura.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fire-text.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-its-giving.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-polar-bear.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-no-notes.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-cop-or-drop.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-slay.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-too-clean.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fotd.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-w.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-goated.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-aura.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fire-text.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-its-giving.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-polar-bear.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-no-notes.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-cop-or-drop.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-slay.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-too-clean.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fotd.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-w.webp" alt="" loading="lazy" width="240" height="240"></div><div class="strip rev"><img src="/img/st-ate.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-serving.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-main-character.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-drip-text.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fashion-police.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-who-dressed-you.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-thrifted.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-this-song-tho.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-cooked.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-the-shoes-tho.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-obsessed.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-ate.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-serving.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-main-character.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-drip-text.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-fashion-police.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-who-dressed-you.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-thrifted.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-this-song-tho.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-cooked.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-the-shoes-tho.webp" alt="" loading="lazy" width="240" height="240"><img src="/img/st-obsessed.webp" alt="" loading="lazy" width="240" height="240"></div></div></section>
+
+<div class="wrap">
+  <section class="more">
+    <h2>and there's<br>more<span class="dot">.</span></h2>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><b>add a song</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 11l6-3.5v9l-6-3.5"/></svg><b>post a video</b></li><li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 3.5 L19.9 6.1 L9.8 16.2 L7.8 14.2 L17.9 4.1 Z" fill="currentColor" stroke-width="1.2"/>
+    <path d="M6 12.8 L11.2 18"/>
+    <path d="M8.6 15.4 L4.6 19.4"/>
+    <path d="M3.5 3.5 L4.1 6.1 L14.2 16.2 L16.2 14.2 L6.1 4.1 Z" fill="currentColor" stroke-width="1.2"/>
+    <path d="M18 12.8 L12.8 18"/>
+    <path d="M15.4 15.4 L19.4 19.4"/>
+  </g>
+  <circle cx="3.9" cy="20.1" r="1.2" fill="currentColor"/>
+  <circle cx="20.1" cy="20.1" r="1.2" fill="currentColor"/>
+</svg>
+<b>battle in Messages</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><path d="M7 11.500h10" stroke-width="4"/></svg><b>cover your face</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 2.800V6M16 2.800V6"/></svg><b>every fit in your journal</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500c4 0 7-2.700 7-6.700 0-4.300-3.300-6-4-9.300-2 1-3 2.700-3 4.500C10.500 9 10 6.500 10.500 2.500 7 5 5 9.500 5 14.800c0 4 3 6.700 7 6.700z"/></svg><b>streaks and badges</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.500h12a1 1 0 0 1 1 1v16l-7-4.500-7 4.500v-16a1 1 0 0 1 1-1z"/></svg><b>save fits to boards</b></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/></svg><b>share it anywhere</b></li></ul>
   </section>
 
   <section class="faq-wrap">
@@ -307,6 +425,7 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
       <details><summary>Do I have to show my face?</summary><p>No. Cover your face if you want.</p></details>
       <details><summary>How does the crown work?</summary><p>Everyone votes. At midnight the top fit takes the crown, and a new one drops every night.</p></details>
       <details><summary>How do battles work?</summary><p>Challenge a friend, send one in Messages, or share your battle link. They don't even need the app. You each put in a fit and one wins. Too close to call? Nobody wins.</p></details>
+      <details><summary>What's the fit check?</summary><p>One random moment a day, the same for everyone. You get 2 minutes to post your fit on time. On Fridays and Saturdays it comes at night.</p></details>
       <details><summary>What are Friends and Global?</summary><p>They are the two boards you vote on: your friends, and everyone on fittd.</p></details>
       <details><summary>Where do my fits go?</summary><p>Every fit you post lands in your Journal, and its pieces land in your wardrobe as clean product pics.</p></details>
     </div>
