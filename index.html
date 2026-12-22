@@ -257,7 +257,7 @@ body:not(.linked) #kicker,body:not(.linked) #note{display:none}
 @keyframes posted{0%,35%{opacity:0;transform:translateY(16px)}41%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
 /* fit check: the clock and the push */
 .chk{width:min(480px,100%);text-align:center}
-.clock{height:1em;overflow:hidden;font:900 clamp(120px,17vw,230px)/1 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.clock{height:1em;overflow:hidden;margin:0 -20px;padding:0 .1em 0 .04em;font:900 clamp(120px,17vw,230px)/1 var(--display);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
 .clock>div{animation:tick 8s steps(8) infinite}.clock i{display:block;font-style:normal;height:1em}
 @keyframes tick{to{transform:translateY(-100%)}}
 .push{display:flex;align-items:center;gap:14px;text-align:left;margin:26px auto 0;padding:15px 18px;border-radius:26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);animation:drop 8s infinite both}
