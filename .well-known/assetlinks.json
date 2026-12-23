@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "net.fittd.app",
+      "sha256_cert_fingerprints": [
+        "DF:39:53:D2:79:86:3F:03:81:6C:C9:FB:84:DD:9F:B0:AB:1B:84:BE:64:DF:ED:0B:58:FC:B1:AB:0D:E3:3E:68",
+        "70:A0:9C:20:3A:4F:66:0E:BD:B6:E5:72:29:E5:81:89:48:E0:79:DC:2A:F9:C7:71:65:DF:8D:9E:98:5A:40:DB",
+        "84:ED:CF:38:59:30:36:A9:5C:6A:C6:74:06:E2:63:6B:31:24:EC:49:A9:BA:DB:00:B4:5B:54:7E:4D:C3:D3:55"
+      ]
+    }
+  }
+]
